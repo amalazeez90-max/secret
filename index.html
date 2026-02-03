@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 140px;
+        }
+        
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background-color: #ff3355;
+            transform: scale(1.05);
+        }
+        
+        .no-btn {
+            background-color: #4a4a4a;
+            color: white;
+        }
+        
+        .no-btn:hover {
+            background-color: #333333;
+            transform: scale(1.05);
+        }
+        
+        .moving-btn {
+            position: absolute !important;
+            transition: all 0.5s ease;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .message {
+            background-color: #ffe6ea;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 6px solid #ff4d6d;
+            animation: fadeIn 1s ease;
+        }
+        
+        .message h2 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .message p {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            margin: 0 5px;
+        }
+        
+        .balloon {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: float 6s ease-in-out infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin-top: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+                min-width: 120px;
+            }
+            
+            .button-container {
+                gap: 15px;
+                margin: 30px 0;
+            }
+            
+            .balloon {
+                font-size: 2rem;
+            }
+            
+            .message {
+                padding: 20px;
+            }
+            
+            .message h2 {
+                font-size: 1.5rem;
+            }
+            
+            .message p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 1.1rem;
+                min-width: 110px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>s
+<body>
+    <!-- Heart balloons floating around -->
+    <div class="balloon" style="top: 10%; left: 5%; animation-delay: 0s;">❤️</div>
+    <div class="balloon" style="top: 15%; right: 8%; animation-delay: 1s;">💖</div>
+    <div class="balloon" style="bottom: 20%; left: 10%; animation-delay: 2s;">💝</div>
+    <div class="balloon" style="bottom: 15%; right: 15%; animation-delay: 3s;">💗</div>
+    <div class="balloon" style="top: 25%; left: 15%; animation-delay: 4s;">💓</div>
+    <div class="balloon" style="top: 40%; right: 5%; animation-delay: 5s;">💞</div>
+    
+    <div class="container">
+        <h1>Will you be my Valentine? <i class="fas fa-heart heart-icon"></i></h1>
+        
+        <div class="button-container" id="buttonContainer">
+            <button class="btn yes-btn" id="yesBtn">YES</button>
+            <button class="btn no-btn" id="noBtn">NO</button>
+        </div>
+        
+        <div class="message hidden" id="message">
+            <h2><i class="fas fa-heart heart-icon"></i> I knew you'd say YES! <i class="fas fa-heart heart-icon"></i></h2>
+            <p>Can't wait to celebrate with you!</p>
+            <p>Let's meet soon<strong> Shiksha Babe</strong></p>
+            <p><strong>12:12 </strong> AMALUTTAN</strong></p>
+            <p><i class="fas fa-heart heart-icon"></i> I'll be waiting with flowers! <i class="fas fa-heart heart-icon"></i></p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Made with <i class="fas fa-heart" style="color:#ff4d6d;"></i> for you</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const buttonContainer = document.getElementById('buttonContainer');
+            const balloons = document.querySelectorAll('.balloon');
+            
+            // Make the NO button move away when trying to click it
+            noBtn.addEventListener('mouseover', function() {
+                moveButton(noBtn);
+            });
+            
+            noBtn.addEventListener('touchstart', function() {
+                moveButton(noBtn);
+            });
+            
+            // Make balloons move when clicked/touched
+            balloons.forEach(balloon => {
+                balloon.addEventListener('click', function() {
+                    moveBalloon(this);
+                });
+                
+                balloon.addEventListener('touchstart', function() {
+                    moveBalloon(this);
+                });
+            });
+            
+            // YES button click handler
+            yesBtn.addEventListener('click', function() {
+                // Show the message
+                message.classList.remove('hidden');
+                
+                // Hide the buttons
+                buttonContainer.classList.add('hidden');
+                
+                // Add some floating hearts celebration
+                for(let i = 0; i < 20; i++) {
+                    createFloatingHeart();
+                }
+            });
+            
+            // Function to move a button to a random position
+            function moveButton(button) {
+                // Add the moving class for transition effect
+                button.classList.add('moving-btn');
+                
+                // Calculate random position within the container
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Get button dimensions
+                const buttonWidth = button.offsetWidth;
+                const buttonHeight = button.offsetHeight;
+                
+                // Calculate max positions
+                const maxX = containerRect.width - buttonWidth - 20;
+                const maxY = containerRect.height - buttonHeight - 20;
+                
+                // Generate random positions
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Apply new position
+                button.style.left = `${randomX}px`;
+                button.style.top = `${randomY}px`;
+                
+                // Remove the moving class after transition completes
+                setTimeout(() => {
+                    button.classList.remove('moving-btn');
+                }, 500);
+            }
+            
+            // Function to move a balloon to a random position
+            function moveBalloon(balloon) {
+                // Calculate random position within the viewport
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                
+                // Get balloon dimensions
+                const balloonSize = 40; // Approximate size in pixels
+                
+                // Calculate max positions
+                const maxX = viewportWidth - balloonSize;
+                const maxY = viewportHeight - balloonSize;
+                
+                // Generate random positions
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Apply new position
+                balloon.style.left = `${randomX}px`;
+                balloon.style.top = `${randomY}px`;
+                
+                // Change the heart emoji randomly
+                const hearts = ['❤️', '💖', '💝', '💗', '💓', '💞', '💕'];
+                const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                balloon.textContent = randomHeart;
+            }
+            
+            // Function to create floating hearts for celebration
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.fontSize = Math.floor(Math.random() * 30 + 20) + 'px';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.zIndex = '100';
+                heart.style.opacity = '0.9';
+                heart.style.pointerEvents = 'none';
+                
+                document.body.appendChild(heart);
+                
+                // Animate the heart floating up
+                const animation = heart.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 0.9 },
+                    { transform: `translateY(-${Math.random() * 300 + 100}px) scale(1.2)`, opacity: 0.7 },
+                    { transform: `translateY(-${Math.random() * 500 + 300}px) scale(0.8)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove the heart after animation completes
+                animation.onfinish = () => {
+                    heart.remove();
+                };
+            }
+            
+            // Add some initial floating hearts when page loads
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 500);
+            }
+        });
+    </script>
+</body>
+</html>
